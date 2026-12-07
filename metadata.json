@@ -1,0 +1,6 @@
+{
+  "name": "AGI4ALL – Von Gedanken zu Welten",
+  "description": "Persönlicher Vortrag von Andy René Schloeffel über die Demokratisierung der KI-Entwicklung, menschliche Selbstbestimmung und fünf dokumentierte Fallbeispiele – mit KI-Sprachausgabe.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

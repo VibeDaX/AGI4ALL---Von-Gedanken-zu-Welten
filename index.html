@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("agi4all-theme-v1") === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    </script>
+    <title>AGI4ALL – Von Gedanken zu Welten | Andy René Schloeffel</title>
+    <meta
+      name="description"
+      content="Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht. Ein persönlicher Vortrag über die Demokratisierung der KI-Entwicklung mit fünf dokumentierten Fallbeispielen und Sprachausgabe."
+    />
+    <meta property="og:title" content="AGI4ALL – Von Gedanken zu Welten | Andy René Schloeffel" />
+    <meta
+      property="og:description"
+      content="Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht. Ein persönlicher Vortrag über menschliche Selbstbestimmung und bewusste Zusammenarbeit zwischen Mensch und KI."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
