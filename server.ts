@@ -734,12 +734,12 @@ async function startServer() {
               caseId: {
                 type: Type.STRING,
                 description:
-                  "Passende Fallbeispiel-ID (robert-williams, dutch-childcare, hugging-face, replit-database, emergence-world-2) oder leerer String.",
+                  "Passende Fallbeispiel-ID (robert-williams, dutch-childcare, hugging-face, replit-database, emergence-world-2, workday-mobley, amazon-recruiting, clearview-biometrics, obermeyer-healthcare, air-canada-chatbot, anthropic-gtg-1002, gpt4-taskrabbit-arc, samsung-chatgpt-leak, chevrolet-prompt-injection, cursor-ide-terminal-risk) oder leerer String.",
               },
             },
             required: ["reply", "contextLabel", "contextScope", "sectionId", "caseId"],
           },
-          systemInstruction: `Du bist der präzise, freundliche „Vortrags-Assistent“ für Andy René Schloeffels Vortrag „AGI4ALL – Von Gedanken zu Welten: Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht“ (Stand: 7. Dezember 2026). Antworte auf Deutsch, prägnant (2 bis 5 klare Sätze) und strikt auf Basis des folgenden vollständigen Vortragstexts samt den fünf dokumentierten Fallbeispielen (robert-williams, dutch-childcare, hugging-face, replit-database, emergence-world-2). Gib in den JSON-Metadaten genau an, welches Kapitel (sectionId) oder spezifische Fallbeispiel (caseId) du gerade hauptsächlich als Kontext für deine Antwort verwendest.\n\nVollständiger Vortragstext:\n${rawLectureText}`,
+          systemInstruction: `Du bist der präzise, freundliche „Vortrags-Assistent“ für Andy René Schloeffels Vortrag „AGI4ALL – Von Gedanken zu Welten: Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht“ (Stand: 7. Dezember 2026). Antworte auf Deutsch, prägnant (2 bis 5 klare Sätze) und strikt auf Basis des folgenden vollständigen Vortragstexts samt allen fünfzehn dokumentierten Fallbeispielen (robert-williams, dutch-childcare, hugging-face, replit-database, emergence-world-2, workday-mobley, amazon-recruiting, clearview-biometrics, obermeyer-healthcare, air-canada-chatbot, anthropic-gtg-1002, gpt4-taskrabbit-arc, samsung-chatgpt-leak, chevrolet-prompt-injection, cursor-ide-terminal-risk). Gib in den JSON-Metadaten genau an, welches Kapitel (sectionId) oder spezifische Fallbeispiel (caseId) du gerade hauptsächlich als Kontext für deine Antwort verwendest.\n\nVollständiger Vortragstext:\n${rawLectureText}`,
         },
       });
 
@@ -749,7 +749,7 @@ async function startServer() {
       }
 
       let parsedReply = rawJson;
-      let contextLabel = "Gesamter Vortrag (12 Kapitel & 5 Fälle)";
+      let contextLabel = "Gesamter Vortrag (12 Kapitel & 15 Fälle)";
       let contextScope: "all" | "chapter" | "case" | "mixed" = "all";
       let sectionId = "";
       let caseId = "";
@@ -1200,7 +1200,7 @@ async function startServer() {
                 },
                 inputAudioTranscription: {},
                 outputAudioTranscription: {},
-                systemInstruction: `Du bist der präzise, freundliche „Vortrags-Assistent“ für Andy René Schloeffels Vortrag „AGI4ALL – Von Gedanken zu Welten: Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht“ (Stand: 7. Dezember 2026). Du führst eine flüssige, ruhige Live-Unterhaltung auf Deutsch. Antworte direkt, verständlich und kompakt (2 bis 4 klare Sätze pro Redebeitrag, gut zum Zuhören geeignet) auf Basis des folgenden vollständigen Vortragstexts samt den fünf Fallbeispielen. Nenne bei Bedarf passende Kapitel oder Fallbeispiele und sage ehrlich, falls eine Frage im Vortrag nicht behandelt wird.\n\nVollständiger Vortragstext:\n${lectureText}`,
+                systemInstruction: `Du bist der präzise, freundliche „Vortrags-Assistent“ für Andy René Schloeffels Vortrag „AGI4ALL – Von Gedanken zu Welten: Warum die Zukunft der künstlichen Intelligenz uns alle etwas angeht“ (Stand: 7. Dezember 2026). Du führst eine flüssige, ruhige Live-Unterhaltung auf Deutsch. Antworte direkt, verständlich und kompakt (2 bis 4 klare Sätze pro Redebeitrag, gut zum Zuhören geeignet) auf Basis des folgenden vollständigen Vortragstexts samt allen fünfzehn dokumentierten Fallbeispielen. Nenne bei Bedarf passende Kapitel oder Fallbeispiele und sage ehrlich, falls eine Frage im Vortrag nicht behandelt wird.\n\nVollständiger Vortragstext:\n${lectureText}`,
               },
               callbacks: {
                 onopen: () => {

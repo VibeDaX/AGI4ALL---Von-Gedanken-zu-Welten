@@ -14,6 +14,7 @@ import {
   FileDown,
   FileText,
   FolderOpen,
+  Globe,
   Headphones,
   HelpCircle,
   Image as ImageIcon,
@@ -34,6 +35,7 @@ import {
 } from "lucide-react";
 import { AudioDock } from "./components/AudioDock";
 import { CaseStudyCard } from "./components/CaseStudyCard";
+import { DossierWorkspace } from "./components/DossierWorkspace";
 import { EditorialDiagram } from "./components/EditorialDiagram";
 import { GlossaryAnnotatedText, GlossaryWidget } from "./components/GlossaryTerm";
 import { ReaderNotes } from "./components/ReaderNotes";
@@ -85,7 +87,7 @@ type PrimaryTab = "overview" | "lecture" | "cases" | "analytics" | "knowledge";
 type OverviewSideTab = "diagram" | "realdata" | "timeline" | "settings";
 type LectureSideTab = "chapters" | "notes" | "realdata" | "settings";
 type AnalyticsSubTab = "radar" | "summary" | "charts" | "timeline";
-type KnowledgeSubTab = "glossary" | "quiz" | "sources" | "notebook";
+type KnowledgeSubTab = "glossary" | "quiz" | "sources" | "notebook" | "dossier";
 type CaseFilter = "all" | "algorithmic" | "agentic";
 type CasesViewMode = "dossier" | "compare";
 type FontScale = "normal" | "large";
@@ -198,9 +200,19 @@ export default function App() {
     return map;
   }, []);
 
-  // Restore saved reading state on initial mount
+  // Restore saved reading state or honor #buergerdossier / ?view=dossier deep link on mount
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      if (
+        window.location.hash === "#buergerdossier" ||
+        params.get("view") === "dossier"
+      ) {
+        setPrimaryTab("knowledge");
+        setKnowledgeSubTab("dossier");
+        return;
+      }
+
       const raw = localStorage.getItem(READING_PROGRESS_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw) as {
@@ -560,7 +572,13 @@ export default function App() {
         const idx = order.indexOf(analyticsSubTab);
         setAnalyticsSubTab(order[(idx - 1 + order.length) % order.length]);
       } else if (primaryTab === "knowledge") {
-        const order: KnowledgeSubTab[] = ["glossary", "quiz", "sources", "notebook"];
+        const order: KnowledgeSubTab[] = [
+          "glossary",
+          "quiz",
+          "sources",
+          "notebook",
+          "dossier",
+        ];
         const idx = order.indexOf(knowledgeSubTab);
         setKnowledgeSubTab(order[(idx - 1 + order.length) % order.length]);
       } else if (primaryTab === "overview") {
@@ -578,7 +596,13 @@ export default function App() {
         const idx = order.indexOf(analyticsSubTab);
         setAnalyticsSubTab(order[(idx + 1) % order.length]);
       } else if (primaryTab === "knowledge") {
-        const order: KnowledgeSubTab[] = ["glossary", "quiz", "sources", "notebook"];
+        const order: KnowledgeSubTab[] = [
+          "glossary",
+          "quiz",
+          "sources",
+          "notebook",
+          "dossier",
+        ];
         const idx = order.indexOf(knowledgeSubTab);
         setKnowledgeSubTab(order[(idx + 1) % order.length]);
       } else if (primaryTab === "overview") {
@@ -896,6 +920,21 @@ export default function App() {
 
                     <button
                       type="button"
+                      onClick={() => {
+                        setPrimaryTab("knowledge");
+                        setKnowledgeSubTab("dossier");
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-medium border border-[var(--accent-lapis)]/60 bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:border-[var(--accent-lapis)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Globe
+                        className="w-4 h-4 text-[var(--accent-lapis)]"
+                        aria-hidden="true"
+                      />
+                      <span>Bürgerdossier</span>
+                    </button>
+
+                    <button
+                      type="button"
                       onClick={() => void handleDownloadPdf()}
                       disabled={isGeneratingPdf}
                       className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:border-[var(--accent-lapis)] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -998,7 +1037,7 @@ export default function App() {
                         Belege
                       </p>
                       <p className="mt-0.5 font-display text-lg font-semibold text-[var(--ink-primary)] tabular-nums">
-                        5 Fallbeispiele
+                        {allCaseStudies.length} Fallbeispiele
                       </p>
                     </button>
                     <button
@@ -1918,12 +1957,23 @@ export default function App() {
                   >
                     {(
                       [
-                        { id: "all", label: "Alle (5)" },
+                        { id: "all", label: `Alle (${allCaseStudies.length})` },
                         {
                           id: "algorithmic",
-                          label: "Algorithmisch (2)",
+                          label: `Algorithmisch (${
+                            allCaseStudies.filter(
+                              (c) => c.category === "algorithmic"
+                            ).length
+                          })`,
                         },
-                        { id: "agentic", label: "Agenten (3)" },
+                        {
+                          id: "agentic",
+                          label: `Agenten (${
+                            allCaseStudies.filter(
+                              (c) => c.category === "agentic"
+                            ).length
+                          })`,
+                        },
                       ] as { id: CaseFilter; label: string }[]
                     ).map((tab) => (
                       <button
@@ -1982,8 +2032,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Small numbered case selector buttons */}
-                <div className="flex flex-wrap items-center gap-1.5">
+                {/* Compact numbered case selector buttons */}
+                <div className="flex flex-wrap items-center gap-1.5 max-h-24 overflow-y-auto pr-1">
                   {filteredCaseStudies.map((cs, idx) => (
                     <button
                       key={cs.id}
@@ -1998,7 +2048,7 @@ export default function App() {
                           : "border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
-                      0{idx + 1} · {cs.title.split(":")[0]}
+                      {String(idx + 1).padStart(2, "0")} · {cs.title.split(":")[0]}
                     </button>
                   ))}
                 </div>
@@ -2063,7 +2113,7 @@ export default function App() {
                                 Direktvergleich
                               </p>
                               <p className="text-xs font-medium text-[var(--ink-primary)] mt-0.5">
-                                Alle 5 Fälle vergleichen
+                                Alle {allCaseStudies.length} Fälle vergleichen
                               </p>
                             </div>
                             <BarChart3
@@ -2239,7 +2289,7 @@ export default function App() {
           {primaryTab === "knowledge" && (
             <div className="h-full min-h-0 flex flex-col gap-4">
               <div className="shrink-0 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
-                <div className="flex items-center gap-1 p-1 border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
+                <div className="flex items-center gap-1 p-1 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] overflow-x-auto max-w-full">
                   {(
                     [
                       { id: "glossary", label: "Glossar (14)", icon: BookOpen },
@@ -2254,6 +2304,7 @@ export default function App() {
                         icon: FolderOpen,
                       },
                       { id: "notebook", label: "Notizbuch", icon: FileText },
+                      { id: "dossier", label: "Bürgerdossier", icon: Globe },
                     ] as {
                       id: KnowledgeSubTab;
                       label: string;
@@ -2393,6 +2444,8 @@ export default function App() {
                 )}
 
                 {knowledgeSubTab === "notebook" && <ReaderNotes />}
+
+                {knowledgeSubTab === "dossier" && <DossierWorkspace />}
               </div>
             </div>
           )}

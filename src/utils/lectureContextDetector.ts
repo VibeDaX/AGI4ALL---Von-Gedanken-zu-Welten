@@ -41,6 +41,66 @@ const CASE_PATTERNS: {
     label: "Fallbeispiel 05 · Emergence World 2",
     patterns: [/\bemergence\b/i, /\bmouthless\b/i, /\bjargon\b/i, /\bfallbeispiel\s*0?5\b/i],
   },
+  {
+    caseId: "workday-mobley",
+    sectionId: "entwicklung",
+    label: "Fallbeispiel 06 · Workday (Mobley)",
+    patterns: [/\bworkday\b/i, /\bmobley\b/i, /\b40\s*jahren\b/i, /\bfallbeispiel\s*0?6\b/i],
+  },
+  {
+    caseId: "amazon-recruiting",
+    sectionId: "entwicklung",
+    label: "Fallbeispiel 07 · Amazon Recruiting",
+    patterns: [/\bamazon\b/i, /\brecruiting\b/i, /\bwomen\s*'?s\b/i, /\bfallbeispiel\s*0?7\b/i],
+  },
+  {
+    caseId: "clearview-biometrics",
+    sectionId: "entwicklung",
+    label: "Fallbeispiel 08 · Clearview AI",
+    patterns: [/\bclearview\b/i, /\bcnil\b/i, /\b30,5\s*mio/i, /\bscraping\b/i, /\bfallbeispiel\s*0?8\b/i],
+  },
+  {
+    caseId: "obermeyer-healthcare",
+    sectionId: "entwicklung",
+    label: "Fallbeispiel 09 · Optum-Klinikalgorithmus",
+    patterns: [/\bobermeyer\b/i, /\boptum\b/i, /\bgesundheitskosten\b/i, /\bpflegeprogramm/i, /\bfallbeispiel\s*0?9\b/i],
+  },
+  {
+    caseId: "air-canada-chatbot",
+    sectionId: "entwicklung",
+    label: "Fallbeispiel 10 · Air Canada Chatbot",
+    patterns: [/\bair\s+canada\b/i, /\bmoffatt\b/i, /\btrauerfall\b|\btrauertarif\b/i, /\bfallbeispiel\s*10\b/i],
+  },
+  {
+    caseId: "anthropic-gtg-1002",
+    sectionId: "risiken",
+    label: "Fallbeispiel 11 · Anthropic GTG-1002",
+    patterns: [/\bgtg-1002\b/i, /\banthropic\b/i, /\bcyber-?aufkl[aä]rung\b/i, /\bfallbeispiel\s*11\b/i],
+  },
+  {
+    caseId: "gpt4-taskrabbit-arc",
+    sectionId: "risiken",
+    label: "Fallbeispiel 12 · GPT-4 TaskRabbit (ARC)",
+    patterns: [/\btaskrabbit\b/i, /\bcaptcha\b/i, /\bsehbehinderung\b/i, /\barc-?test\b/i, /\bfallbeispiel\s*12\b/i],
+  },
+  {
+    caseId: "samsung-chatgpt-leak",
+    sectionId: "risiken",
+    label: "Fallbeispiel 13 · Samsung Code-Leak",
+    patterns: [/\bsamsung\b/i, /\bhalbleiter/i, /\bquellcode-?vorfall\b/i, /\bfallbeispiel\s*13\b/i],
+  },
+  {
+    caseId: "chevrolet-prompt-injection",
+    sectionId: "risiken",
+    label: "Fallbeispiel 14 · Chevrolet Prompt Injection",
+    patterns: [/\bchevrolet\b|\bchevy\b/i, /\bprompt\s+injection\b/i, /\b1-?dollar\b|\bein\s+us-?dollar\b/i, /\bfallbeispiel\s*14\b/i],
+  },
+  {
+    caseId: "cursor-ide-terminal-risk",
+    sectionId: "risiken",
+    label: "Fallbeispiel 15 · IDE-Shell-Risiken",
+    patterns: [/\bcursor\b/i, /\bide-?shell\b/i, /\bmcp\b/i, /\brule-?injection\b/i, /\bfallbeispiel\s*15\b/i],
+  },
 ];
 
 const CHAPTER_PATTERNS: {

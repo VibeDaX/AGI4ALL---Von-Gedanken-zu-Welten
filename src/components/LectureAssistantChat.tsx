@@ -27,6 +27,8 @@ import {
   X,
 } from "lucide-react";
 import {
+  CASE_STUDIES,
+  getCaseStudyPlainText,
   getSectionPlainText,
   LECTURE_META,
   LECTURE_SECTIONS,
@@ -62,7 +64,7 @@ interface LectureAssistantChatProps {
 }
 
 const DEFAULT_CONTEXT: AssistantContextStatus = {
-  label: "Gesamter Vortrag (12 Kapitel & 5 Fälle)",
+  label: "Gesamter Vortrag (12 Kapitel & 15 Fälle)",
   scope: "all",
 };
 
@@ -175,10 +177,23 @@ export const LectureAssistantChat = forwardRef<
   }, [autoSendStt]);
 
   const fullLectureText = useMemo(() => {
+    const embeddedCaseIds = new Set<string>();
+    for (const sec of LECTURE_SECTIONS) {
+      for (const b of sec.blocks) {
+        if (b.caseId) embeddedCaseIds.add(b.caseId);
+      }
+    }
+    const extraCases = Object.values(CASE_STUDIES)
+      .filter((c) => !embeddedCaseIds.has(c.id))
+      .map((c) => getCaseStudyPlainText(c));
+
     return [
       `${LECTURE_META.title} – ${LECTURE_META.subtitle}`,
       `Autor: ${LECTURE_META.author} (${LECTURE_META.date})`,
       ...LECTURE_SECTIONS.map((s) => getSectionPlainText(s)),
+      ...(extraCases.length > 0
+        ? ["Ergänzende dokumentierte Fallbeispiele (06–15):", ...extraCases]
+        : []),
     ].join("\n\n");
   }, []);
 

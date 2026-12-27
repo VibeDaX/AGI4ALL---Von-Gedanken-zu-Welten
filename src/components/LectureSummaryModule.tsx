@@ -222,7 +222,7 @@ export function LectureSummaryModule({
         <div className="mt-6 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-mono-tabular text-[var(--accent-lapis)]">
-              12 Kapitel · 5 Fallbeispiele · 11 Primärquellen
+              12 Kapitel · 15 Fallbeispiele · 22 Primärquellen
             </p>
             <h3 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
               Den gesamten Vortrag in fünf Kernthesen verdichten

@@ -9,7 +9,12 @@ export type VoicePrimaryTab =
   | "knowledge";
 
 export type VoiceAnalyticsSubTab = "radar" | "summary" | "charts" | "timeline";
-export type VoiceKnowledgeSubTab = "glossary" | "quiz" | "sources" | "notebook";
+export type VoiceKnowledgeSubTab =
+  | "glossary"
+  | "quiz"
+  | "sources"
+  | "notebook"
+  | "dossier";
 
 export interface VoiceCommandActions {
   onSelectPrimaryTab: (tab: VoicePrimaryTab) => void;
@@ -385,6 +390,17 @@ export function useVoiceControl(actions: VoiceCommandActions) {
         act.onSelectPrimaryTab("knowledge");
         act.onSelectKnowledgeSubTab("notebook");
         showFeedback("Tab: Wissen · Notizbuch", cleanSpoken);
+        return;
+      }
+      if (
+        normalized.includes("bürgerdossier") ||
+        normalized.includes("buergerdossier") ||
+        normalized.includes("dossier") ||
+        normalized.includes("vom menschen")
+      ) {
+        act.onSelectPrimaryTab("knowledge");
+        act.onSelectKnowledgeSubTab("dossier");
+        showFeedback("Tab: Wissen · Bürgerdossier", cleanSpoken);
         return;
       }
 

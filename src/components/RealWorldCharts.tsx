@@ -64,8 +64,12 @@ export function CaseComparisonChart({
         </div>
       </div>
 
-      <div className="space-y-2">
-        {REAL_CASE_METRICS.map((item) => {
+      <div
+        className={`space-y-2 ${
+          !compact ? "max-h-[340px] overflow-y-auto pr-1" : ""
+        }`}
+      >
+        {(compact ? REAL_CASE_METRICS.slice(0, 5) : REAL_CASE_METRICS).map((item) => {
           const isSelected = selectedCaseId === item.caseId;
           const pct =
             metricView === "cycle"
